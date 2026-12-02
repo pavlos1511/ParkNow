@@ -1,65 +1,64 @@
+# ParkNow – Parking-Sharing Mobile App
 
-Σύνοψη Εφαρμογής
-Το ParkNow είναι μια εφαρμογή διαμοιρασμού θέσεων στάθμευσης (Parking Sharing Economy), υλοποιημένη σε Flutter. Επιτρέπει σε ιδιοκτήτες θέσεων (Hosts) να νοικιάζουν τις θέσεις τους και σε οδηγούς (Drivers) να τις βρίσκουν στον χάρτη, να τις κλείνουν και να πληρώνουν εύκολα.
+ParkNow is an Android app for sharing private parking spots. **Hosts** list their spots and earn money from them. **Drivers** find free spots on a map, book a time slot, pay and chat with the host, all in one app.
 
-α) Οδηγίες Εγκατάστασης & Χρήσης
-Η εφαρμογή έχει σχεδιαστεί για να είναι Plug & Play. Δεν απαιτείται καμία τοπική εγκατάσταση βάσης δεδομένων, καθώς χρησιμοποιεί Firebase (Cloud).
+> Team project for the *Human–Computer Interaction* course, School of Electrical & Computer Engineering, National Technical University of Athens (NTUA), 2025–26.
+> Team: **Pavlos Markopoulos**, **Dimitrios Rigos**
 
-Τρόπος 1: Εγκατάσταση μέσω APK (Προτείνεται για απλούς χρήστες)
-Ο πιο εύκολος τρόπος να τρέξετε την εφαρμογή είναι εγκαθιστώντας το έτοιμο αρχείο .apk σε μια Android συσκευή.
+**Tech stack:** Flutter (Dart) · Firebase Authentication · Cloud Firestore · Firebase Storage · Google Maps SDK · Geolocator / Geocoding · go_router
 
-Κατεβάστε το αρχείο .apk από τον παρακάτω σύνδεσμο: 👉 Σύνδεσμος λήψης APK (Google Drive)
+---
 
-Μεταφέρετε το αρχείο στο Android κινητό σας (ή Emulator).
+## Features
 
-Πατήστε πάνω του και επιλέξτε "Εγκατάσταση" (Install). Ενδέχεται να χρειαστεί να επιτρέψετε την εγκατάσταση από άγνωστες πηγές.
+**For drivers**
+- Live map of available spots with markers, search and filters
+- Spot details with photos, pricing and reviews
+- Booking with a date picker and an hourly timeline slider that shows free slots
+- Card payment flow, active-booking view and booking history
+- Favourites and reviews
 
-Βεβαιωθείτε ότι η συσκευή έχει ενεργή σύνδεση στο Internet (απαραίτητο για Login & Χάρτες).
+**For hosts**
+- Separate host mode with its own navigation
+- Add and manage parking spaces, with photos and a location picker on the map
+- Booking statistics and earnings overview
+- Messages with drivers
 
-Τρόπος 2: Εκτέλεση από τον Κώδικα (Για Developers/Reviewers)
-Αν επιθυμείτε να τρέξετε τον κώδικα μέσω Flutter/IDE:
+**Shared**
+- Email sign-up and login with role selection (driver / host)
+- Real-time chat between drivers and hosts, built on Firestore streams
+- Profile editing and image upload to Firebase Storage
 
-Κάντε Clone το repository: git clone https://github.com/rhgosss/ParkNow.git
+## Architecture
 
-Ανοίξτε το project φάκελο σε VS Code ή Android Studio.
+```text
+lib/
+├── core/
+│   ├── data/        # services: parking, chat, storage (Firestore / Firebase Storage)
+│   ├── firebase/    # Firebase initialisation
+│   ├── models/      # data models
+│   ├── state/       # app state
+│   └── theme/       # design system (colours, typography)
+└── features/        # one folder per screen group:
+                     # auth, onboarding, home, search, filters, spot, details,
+                     # booking, payment, chat, favorites, reviews, profile, host
+```
 
-Ανοίξτε τερματικό και τρέξτε: flutter pub get
+All data lives in Firebase, so no local database or backend server is needed.
 
-Συνδέστε μια συσκευή ή ανοίξτε έναν Emulator.
+## Running it locally
 
-Τρέξτε την εντολή: flutter run
+**Requirements:** Flutter SDK, and an Android device or emulator **with Google Play Services**, which Google Maps needs. On an emulator, pick a "Google APIs" image.
 
-Σημαντική Σημείωση: Δεν απαιτείται καμία ρύθμιση firewall ή βάσης δεδομένων. Όλα τα services (Auth, Database, Storage) φιλοξενούνται στο Firebase και είναι ενεργά.
+```bash
+git clone https://github.com/pavlos1511/ParkNow.git
+cd ParkNow
+flutter pub get
+flutter run
+```
 
-β) Τεχνικές Απαιτήσεις (Android SDK & Environment)
-Για την ορθή λειτουργία της εφαρμογής απαιτούνται τα εξής:
+**Demo account:** `b@gmail.com` / `123456`
 
-Android SDK Version:
+## Documentation
 
-Min SDK: 21 (Android 5.0 Lollipop)
-
-Target SDK: 34 (Android 14)
-
-Google Play Services: Η συσκευή ή ο Emulator ΠΡΕΠΕΙ να διαθέτει Google Play Services (Google APIs image), καθώς η εφαρμογή χρησιμοποιεί Google Maps.
-
-Σε Emulator: Επιλέξτε image που έχει το εικονίδιο του Play Store δίπλα ή γράφει "Google APIs".
-
-γ) Σενάρια Χρήσης & Test Data (Για Βέλτιστη Εμπειρία)
-Για να διευκολύνουμε την αξιολόγηση, μπορείτε να χρησιμοποιήσετε τον παρακάτω έτοιμο λογαριασμό που περιέχει ήδη δεδομένα.
-
-🔑 Έτοιμος Λογαριασμός Εισόδου (Test Account)
-Email: b@gmail.com
-
-Password: 123456
-
-💡 Προτεινόμενο Σενάριο Δοκιμής (Walkthrough)
-Είσοδος: Συνδεθείτε με τα παραπάνω στοιχεία.
-
-Αναζήτηση: Στην αρχική οθόνη (Χάρτης), πατήστε σε μια πινέζα (Marker) για να δείτε πληροφορίες θέσης.
-
-Κράτηση: Πατήστε "Κράτηση", επιλέξτε ώρα με το Timeline Slider (σύρετε το πράσινο πλαίσιο στις διαθέσιμες ώρες) και ολοκληρώστε τη διαδικασία.
-
-Host Mode: Από το μενού, μεταβείτε σε λειτουργία Host (αν ο χρήστης έχει ρόλο Host) ή δείτε το ιστορικό κρατήσεων στο προφίλ.
-
-Επικοινωνία: Δοκιμάστε τη λειτουργία Chat μέσω του προφίλ ή των κρατήσεων.
-
+The full course documentation, with installation instructions, technical requirements and a suggested test walkthrough, is in [`docs/README_el.md`](docs/README_el.md) (in Greek).
